@@ -75,10 +75,13 @@ Here's how to set it up.
 
 ```
 {
-  "data-root": "/mnt/Storage1/<new-docker-socket>/data_root",
-  "insecure-registries": [], // Applicable only to route around cloudflare bandwidth limits on free tier
-  "hosts": ["unix:///var/run/<new-docker-socket>sock"],
-  "pidfile": "/var/run/<new-docker-socket>.pid"
+  "data-root": "/mnt/Storage1/build-docker/data_root",
+  "insecure-registries": ["artifacts.ansonallard.com"],
+  "hosts": ["unix:///var/run/docker-build.sock"],
+  "pidfile": "/var/run/docker-build.pid",
+  "iptables": false,
+  "ip6tables": false,
+  "bridge": "none"
 }
 ```
 
