@@ -9,6 +9,10 @@ RUN docker-entrypoint.sh generate \
 
 FROM rust:1-slim AS build
 WORKDIR /build
+# Workaround: generated code trips `unreachable_code` on Rust 1.100+.
+# Remove once openapi-generator fixes it.
+ENV RUSTFLAGS="--cap-lints=warn"
+
 COPY --from=generate /local/generated/ ./
 
 RUN rustup component add rustfmt
